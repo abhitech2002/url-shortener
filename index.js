@@ -7,6 +7,9 @@ if (process.env.NODE_ENV !== "test") {
   connectDB();
 }
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (process.env.NODE_ENV !== "test") {
+    require("./config/db")()
+    app.listen(3000, () => {
+        console.log("Server running")
+    })
+}
